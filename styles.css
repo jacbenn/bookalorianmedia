@@ -499,3 +499,28 @@ button.btn-ghost { color: var(--cream); }
 }
 .svc-form button.btn-pink { background: var(--pink); color: #fff; }
 .svc-label { display: block; }
+
+/* ===== PODCAST: GET INVOLVED (form links under the listen links) ===== */
+/* Listen links as one compact row, form buttons as the big call to action,
+   so everything, footer included, still fits on one screen */
+.podcast:has(.get-involved) .podcast-copy h2 { margin-bottom: 0.5rem; }
+.podcast:has(.get-involved) .podcast-copy > p:not(.eyebrow):not(.sub) { margin-bottom: 1.1rem; }
+.podcast:has(.get-involved) .platforms { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+.podcast:has(.get-involved) .platform { justify-content: center; text-align: center; padding: 0.55rem 0.5rem; font-size: 0.88rem; line-height: 1.25; }
+.podcast:has(.get-involved) .platform:hover { transform: translateY(-2px); }
+.podcast:has(.get-involved) .platform .arrow { display: none; }
+.get-involved { margin-top: 1.3rem; padding-top: 1.1rem; border-top: 1px solid var(--line); }
+.get-involved-title { font-family: var(--serif); font-size: 0.75rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--pink-soft); margin-bottom: 0.7rem; }
+.get-involved-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; }
+.get-involved-links .btn { display: flex; align-items: center; justify-content: center; text-align: center; padding: 1.1rem 0.8rem; font-size: 0.85rem; letter-spacing: 0.12em; line-height: 1.25; border-radius: 14px; }
+@media (max-width: 800px) {
+  .page-hero + .podcast:has(.get-involved) { padding-top: 0.6rem; }
+  .podcast:has(.get-involved) { gap: 0.9rem; }
+  .podcast:has(.get-involved) .podcast-art { max-width: 150px; }
+  .podcast:has(.get-involved) .podcast-copy > p:not(.eyebrow):not(.sub) { margin-bottom: 0.8rem; font-size: 0.9rem; line-height: 1.5; }
+  .podcast:has(.get-involved) .platform { padding: 0.5rem 0.3rem; font-size: 0.8rem; }
+  .get-involved { margin-top: 0.9rem; padding-top: 0; border-top: 0; }
+  .get-involved-title { display: none; }
+  .get-involved-links { gap: 0.5rem; }
+  .get-involved-links .btn { padding: 0.95rem 0.4rem; font-size: 0.72rem; letter-spacing: 0.06em; }
+}
