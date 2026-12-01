@@ -75,9 +75,9 @@ Set these in Vercel → Settings → Environment Variables (and in `.env` for `n
 
 - `RESEND_API_KEY`: a Resend API key
 - `RESEND_FROM_EMAIL`: a sender address on a domain verified in Resend
-- `CONTACT_EMAIL`: where requests go (optional; defaults to info@bookalorianmedia.com)
+- `CONTACT_EMAIL`: where requests go (optional; defaults to bookalorianmedia@gmail.com)
 
-Until the key is set, the form tells visitors to email info@bookalorianmedia.com instead.
+Until the key is set, the form tells visitors to email bookalorianmedia@gmail.com instead.
 
 ## Search engines and link previews
 

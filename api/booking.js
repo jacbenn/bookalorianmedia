@@ -5,9 +5,9 @@
 // Environment variables (Vercel → Settings → Environment Variables, or .env locally):
 //   RESEND_API_KEY     required — same kind of key as the influencer form
 //   RESEND_FROM_EMAIL  the verified sender address in Resend
-//   CONTACT_EMAIL      where requests go (defaults to info@bookalorianmedia.com)
+//   CONTACT_EMAIL      where requests go (defaults to bookalorianmedia@gmail.com)
 
-const DEFAULT_CONTACT = 'info@bookalorianmedia.com';
+const DEFAULT_CONTACT = 'bookalorianmedia@gmail.com';
 
 // Every option in the booking form's "What would you like?" list.
 const SERVICES = [

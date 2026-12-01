@@ -50,7 +50,7 @@ test('reports when email is not set up yet', async () => {
   });
 });
 
-test('sends the request to info@bookalorianmedia.com by default', async () => {
+test('sends the request to bookalorianmedia@gmail.com by default', async () => {
   const realFetch = global.fetch;
   let sent;
   global.fetch = async (url, opts) => { sent = { url, body: JSON.parse(opts.body) }; return { ok: true }; };
@@ -63,7 +63,7 @@ test('sends the request to info@bookalorianmedia.com by default', async () => {
     global.fetch = realFetch;
   }
   assert.equal(sent.url, 'https://api.resend.com/emails');
-  assert.equal(sent.body.to, 'info@bookalorianmedia.com');
+  assert.equal(sent.body.to, 'bookalorianmedia@gmail.com');
   assert.equal(sent.body.reply_to, 'stacey@example.com');
   assert.match(sent.body.subject, /Free 15-minute fit call/);
   assert.match(sent.body.text, /My Book Show/);
