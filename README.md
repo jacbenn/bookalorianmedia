@@ -85,6 +85,7 @@ Until the key is set, the form tells visitors to email info@bookalorianmedia.com
 - Every page has a canonical address on `https://www.bookalorianmedia.com`, plus Open Graph and Twitter tags so links shared on Facebook, WhatsApp, X etc. show the title, description and artwork.
 - The 404 page is marked `noindex` so it never shows up in Google.
 - Structured data (schema.org JSON-LD) tells Google who Bookalorian Media is and links its socials (home page), and describes Litdulterous as a podcast with its listen links and RSS feed (podcast page).
+- The `google-site-verification` tag in `index.html` proves to Google Search Console that we own the site. Don't remove it, or Search Console loses access.
 - Register the site in Google Search Console (search.google.com/search-console) and submit `https://www.bookalorianmedia.com/sitemap.xml` there. That's where you see how the site is doing in Google.
 
 ## Analytics
