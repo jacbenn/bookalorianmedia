@@ -30,7 +30,9 @@ episodes.js           loads and shows episodes on /episodes
 api/episodes.js       reads the RSS feed (Vercel function at /api/episodes)
 server.js             local server for npm start, including /api/episodes
 tests/                tests for the feed reader (npm test)
-assets/               podcast artwork and favicon
+assets/               podcast artwork, favicon and social icons
+robots.txt            tells search engines they can crawl the site, and where the sitemap is
+sitemap.xml           every page, for Google and other search engines
 scripts/check.mjs     site checks: links and files exist, https links, alt text, menu matches on every page
 .github/workflows/    CI: runs the checks and an HTML validator on every push and PR
 vercel.json           Vercel config (static site, clean URLs so /podcast serves podcast.html)
@@ -77,9 +79,17 @@ Set these in Vercel → Settings → Environment Variables (and in `.env` for `n
 
 Until the key is set, the form tells visitors to email info@bookalorianmedia.com instead.
 
+## Search engines and link previews
+
+- `sitemap.xml` lists every page and `robots.txt` points search engines to it. **When you add a page, add it to `sitemap.xml`** (`npm run check` will remind you).
+- Every page has a canonical address on `https://www.bookalorianmedia.com`, plus Open Graph and Twitter tags so links shared on Facebook, WhatsApp, X etc. show the title, description and artwork.
+- The 404 page is marked `noindex` so it never shows up in Google.
+- Structured data (schema.org JSON-LD) tells Google who Bookalorian Media is and links its socials (home page), and describes Litdulterous as a podcast with its listen links and RSS feed (podcast page).
+- Register the site in Google Search Console (search.google.com/search-console) and submit `https://www.bookalorianmedia.com/sitemap.xml` there. That's where you see how the site is doing in Google.
+
 ## Analytics
 
-Google Analytics (GA4), set up like the Betty & Bonny site. Put the measurement ID in `analytics.js` (`GA_ID`); while it's empty nothing is tracked.
+Google Analytics (GA4), set up like the Betty & Bonny site. The measurement ID (G-9QV1QPR8SM, Bookalorian Media property on the Book Slayers Google account) is in `analytics.js` (`GA_ID`). Empty it to stop tracking.
 
 - Page views and visitor sources on every page
 - Clicks out to Spotify, Etsy, Patreon and so on (GA4's automatic "outbound clicks")
