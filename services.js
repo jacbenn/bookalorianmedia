@@ -8,7 +8,7 @@
   const submit = document.getElementById('booking-submit');
   const done = document.getElementById('booking-done');
   const loadedAt = Date.now();
-  const CONTACT = 'info@bookalorianmedia.com';
+  const CONTACT = 'bookalorianmedia@gmail.com';
 
   // Buttons like "Book supported recording" carry the service they're for.
   document.querySelectorAll('a[href="#book"][data-service]').forEach((link) => {
