@@ -13,7 +13,18 @@ function fileFor(path) {
   return null;
 }
 
+const SITE = 'https://www.bookalorianmedia.com';
 const navs = new Map();
+
+// Search engines: robots.txt points at the sitemap, and the sitemap lists every page.
+const robots = existsSync('robots.txt') ? readFileSync('robots.txt', 'utf8') : '';
+if (!robots.includes(`Sitemap: ${SITE}/sitemap.xml`)) errors.push('robots.txt: missing or not pointing at the sitemap');
+const sitemap = existsSync('sitemap.xml') ? readFileSync('sitemap.xml', 'utf8') : '';
+const inSitemap = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+if (!inSitemap.length) errors.push('sitemap.xml: missing or empty');
+for (const url of inSitemap) {
+  if (!url.startsWith(SITE) || !fileFor(url.slice(SITE.length))) errors.push(`sitemap.xml: ${url} is not a page on the site`);
+}
 
 for (const page of pages) {
   const html = readFileSync(page, 'utf8');
@@ -52,6 +63,24 @@ for (const page of pages) {
   if (!/<title>[^<]+<\/title>/.test(html)) errors.push(`${page}: missing <title>`);
   const h1s = (html.match(/<h1\b/g) || []).length;
   if (h1s !== 1) errors.push(`${page}: expected 1 <h1>, found ${h1s}`);
+
+  // Search and link previews: a description, a full-address share image, and (except the
+  // 404 page) a canonical address that's also in the sitemap. The 404 page is kept out of Google.
+  if (!/<meta name="description" content="[^"]+">/.test(html)) errors.push(`${page}: missing meta description`);
+  if (!/<meta property="og:image" content="https:\/\/[^"]+">/.test(html)) errors.push(`${page}: og:image must be a full https address`);
+  const url = SITE + route;
+  if (page === '404.html') {
+    if (!html.includes('<meta name="robots" content="noindex">')) errors.push(`${page}: should have <meta name="robots" content="noindex">`);
+  } else {
+    if (!html.includes(`<link rel="canonical" href="${url}">`)) errors.push(`${page}: canonical link should be ${url}`);
+    if (!html.includes(`<meta property="og:url" content="${url}">`)) errors.push(`${page}: og:url should be ${url}`);
+    if (!inSitemap.includes(url)) errors.push(`${page}: ${url} is not in sitemap.xml`);
+  }
+
+  // Structured data for Google must be valid JSON.
+  for (const [, json] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    try { JSON.parse(json); } catch (e) { errors.push(`${page}: structured data isn't valid JSON (${e.message})`); }
+  }
 
   // The menu must be the same on every page, with the current page highlighted.
   const nav = html.match(/<nav\b[\s\S]*?<\/nav>/)?.[0];

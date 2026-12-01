@@ -30,7 +30,9 @@ episodes.js           loads and shows episodes on /episodes
 api/episodes.js       reads the RSS feed (Vercel function at /api/episodes)
 server.js             local server for npm start, including /api/episodes
 tests/                tests for the feed reader (npm test)
-assets/               podcast artwork and favicon
+assets/               podcast artwork, favicon and social icons
+robots.txt            tells search engines they can crawl the site, and where the sitemap is
+sitemap.xml           every page, for Google and other search engines
 scripts/check.mjs     site checks: links and files exist, https links, alt text, menu matches on every page
 .github/workflows/    CI: runs the checks and an HTML validator on every push and PR
 vercel.json           Vercel config (static site, clean URLs so /podcast serves podcast.html)
@@ -76,6 +78,14 @@ Set these in Vercel → Settings → Environment Variables (and in `.env` for `n
 - `CONTACT_EMAIL`: where requests go (optional; defaults to info@bookalorianmedia.com)
 
 Until the key is set, the form tells visitors to email info@bookalorianmedia.com instead.
+
+## Search engines and link previews
+
+- `sitemap.xml` lists every page and `robots.txt` points search engines to it. **When you add a page, add it to `sitemap.xml`** (`npm run check` will remind you).
+- Every page has a canonical address on `https://www.bookalorianmedia.com`, plus Open Graph and Twitter tags so links shared on Facebook, WhatsApp, X etc. show the title, description and artwork.
+- The 404 page is marked `noindex` so it never shows up in Google.
+- Structured data (schema.org JSON-LD) tells Google who Bookalorian Media is and links its socials (home page), and describes Litdulterous as a podcast with its listen links and RSS feed (podcast page).
+- Register the site in Google Search Console (search.google.com/search-console) and submit `https://www.bookalorianmedia.com/sitemap.xml` there. That's where you see how the site is doing in Google.
 
 ## Analytics
 
