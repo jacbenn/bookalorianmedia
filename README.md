@@ -89,7 +89,7 @@ Until the key is set, the form tells visitors to email info@bookalorianmedia.com
 
 ## Analytics
 
-Google Analytics (GA4), set up like the Betty & Bonny site. Put the measurement ID in `analytics.js` (`GA_ID`); while it's empty nothing is tracked.
+Google Analytics (GA4), set up like the Betty & Bonny site. The measurement ID (G-9QV1QPR8SM, Bookalorian Media property on the Book Slayers Google account) is in `analytics.js` (`GA_ID`). Empty it to stop tracking.
 
 - Page views and visitor sources on every page
 - Clicks out to Spotify, Etsy, Patreon and so on (GA4's automatic "outbound clicks")

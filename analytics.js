@@ -2,7 +2,7 @@
 // Put this site's measurement ID below (Google Analytics → Admin → Data streams → Web).
 // Leave it empty and nothing is tracked.
 (function () {
-  const GA_ID = '';
+  const GA_ID = 'G-9QV1QPR8SM';
 
   window.trackEvent = function (name, params) {
     if (GA_ID && window.gtag) window.gtag('event', name, params);
