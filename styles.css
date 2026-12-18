@@ -523,10 +523,13 @@ button.btn-ghost { color: var(--cream); }
 .listen-on .get-involved-title { margin-bottom: 0.6rem; }
 .listen-on .platforms { display: flex; justify-content: center; gap: 1rem; }
 .platform-icon {
-  display: flex; align-items: center; justify-content: center; width: 54px; height: 54px; border-radius: 50%;
-  background: var(--cream); border: 2px solid var(--pink); transition: background .2s, transform .2s, box-shadow .2s;
+  display: flex; align-items: center; justify-content: center; width: 58px; height: 58px; border-radius: 50%;
+  transition: transform .2s, box-shadow .2s, filter .2s;
 }
-.platform-icon:hover { background: #fff; transform: translateY(-3px); box-shadow: 0 0 20px rgba(255, 45, 138, 0.5); }
+.platform-icon--spotify { background: #1DB954; }
+.platform-icon--apple { background: linear-gradient(135deg, #9b59d0, #d14fd8); }
+.platform-icon--amazon { background: #00A8E1; }
+.platform-icon:hover { transform: translateY(-3px) scale(1.06); filter: brightness(1.1); box-shadow: 0 0 20px rgba(255, 45, 138, 0.5); }
 .platform-icon:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
 .platform-icon img { width: 28px; height: 28px; }
 
