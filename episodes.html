@@ -23,6 +23,28 @@
   <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&amp;family=Cinzel:wght@500;700&amp;family=Inter:wght@400;500;600&amp;family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <script src="/analytics.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "PodcastSeries",
+    "name": "Litdulterous",
+    "description": "Litdulterous, a book comedy podcast. We read the books, roast the books and spill everything after dark.",
+    "url": "https://www.bookalorianmedia.com/episodes",
+    "image": "https://www.bookalorianmedia.com/assets/litdulterous-hot-seat.jpg",
+    "webFeed": "https://feeds.redcircle.com/38ee7607-1617-4a84-8ca9-60f714ae0b0e",
+    "inLanguage": "en-GB",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Bookalorian Media",
+      "url": "https://www.bookalorianmedia.com/"
+    },
+    "sameAs": [
+      "https://open.spotify.com/show/5kKN96RNPNh4uNDZzpIE1A",
+      "https://podcasts.apple.com/gb/podcast/litdulterous-a-book-comedy-podcast/id1778106707",
+      "https://music.amazon.co.uk/podcasts/bc1c2721-3beb-4823-b09e-c284352c38a7/litdulterous--a-book-comedy-podcast"
+    ]
+  }
+  </script>
 </head>
 <body>
   <div class="smoke" aria-hidden="true"></div>
@@ -31,9 +53,10 @@
     <a class="brand" href="/">Bookalorian <span>Media</span></a>
     <nav aria-label="Main">
         <a href="/">Home</a>
-        <a href="/podcast">Podcast</a>
-        <a href="/episodes" aria-current="page">Episodes</a>
+        <a href="/episodes" aria-current="page">Listen</a>
+        <a href="/get-involved">Get Involved</a>
         <a href="/shop">Shop</a>
+        <a href="/podcast-services">Production</a>
         <a href="/slay-and-spill">Slay &amp; Spill</a>
     </nav>
   </header>
@@ -45,10 +68,19 @@
       <p class="tagline">Every Hot Seat, every roast, every spill. Press play right here.</p>
     </section>
 
+    <section class="section listen-on" id="listen-on">
+      <p class="get-involved-title">Listen on your app</p>
+      <div class="platforms">
+        <a class="platform-icon platform-icon--spotify" href="https://open.spotify.com/show/5kKN96RNPNh4uNDZzpIE1A" target="_blank" rel="noopener" aria-label="Listen on Spotify" title="Spotify"><img src="/assets/spotify.svg" alt="" width="30" height="30"></a>
+        <a class="platform-icon platform-icon--apple" href="https://podcasts.apple.com/gb/podcast/litdulterous-a-book-comedy-podcast/id1778106707" target="_blank" rel="noopener" aria-label="Listen on Apple Podcasts" title="Apple Podcasts"><img src="/assets/apple-podcasts.svg" alt="" width="30" height="30"></a>
+        <a class="platform-icon platform-icon--amazon" href="https://music.amazon.co.uk/podcasts/bc1c2721-3beb-4823-b09e-c284352c38a7/litdulterous--a-book-comedy-podcast" target="_blank" rel="noopener" aria-label="Listen on Amazon Music" title="Amazon Music"><img src="/assets/amazon-music.svg" alt="" width="30" height="30"></a>
+      </div>
+    </section>
+
     <section class="section episodes-section">
       <p id="episode-status" class="episode-status" role="status">Loading episodes…</p>
       <div id="episode-fallback" class="cta-row" hidden>
-        <a class="btn btn-ghost" href="/podcast">Listen on your app</a>
+        <a class="btn btn-ghost" href="#listen-on">Listen on your app</a>
       </div>
       <div id="episode-list" class="episode-list"></div>
       <div class="cta-row">

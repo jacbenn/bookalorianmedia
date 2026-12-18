@@ -3,5 +3,17 @@
   "installCommand": "",
   "buildCommand": "",
   "outputDirectory": ".",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/podcast",
+      "destination": "/get-involved",
+      "permanent": true
+    },
+    {
+      "source": "/submit-your-book",
+      "destination": "/get-involved",
+      "permanent": true
+    }
+  ]
 }

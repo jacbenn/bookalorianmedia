@@ -11,15 +11,30 @@ Website for Bookalorian Media: books, comedy and bookish merch.
 
 | Address | File | What's on it |
 |---|---|---|
-| `/` | `index.html` | Opening section, tiles for each area, socials |
-| `/podcast` | `podcast.html` | Litdulterous and its listen links |
+| `/` | `index.html` | Short intro, picture tiles for each area, links to Podcasting Production and Submit Your Book, socials |
+| `/get-involved` | `get-involved.html` | Get Involved: the two Affair covers (the Author Affair and Bookish Affair covers each link to their own guest sign-up Google Form) and the Submit Your Book image (opens the book submission Google Form), plus the "Am I the Litdulterous?" form. `/podcast` and `/submit-your-book` redirect here (`vercel.json`) |
 | `/episodes` | `episodes.html` + `episodes.js` | Every Litdulterous episode with a player, loaded from the RSS feed |
 | `/shop` | `shop.html` | Bookalorian Designs and the Etsy link |
-| `/podcast-services` | `podcast-services.html` + `services.js` | Podcast coaching & production: Riverside recording, packages, coaching, FAQ and the booking form (not in the menu; linked from the home page button) |
+| `/podcast-services` | `podcast-services.html` + `services.js` | Podcast coaching & production: Riverside recording, packages, coaching, FAQ and the booking form ("Production" in the menu) |
 | `/slay-and-spill` | `slay-and-spill.html` | Book Slayers and Spill the Book, their Patreon and Substack (After the Slay, After the Book Spill), and Slay & Spill Media |
 | any other address | `404.html` | Page not found |
 
 Every page has the same header menu and footer. If you change the menu or footer, change it on every page; `npm run check` will tell you if they don't match.
+
+## Home page layout
+
+The home page has the intro and four square picture tiles in a row (two by two on phones). There are no buttons.
+
+| Tile | Image | Links to |
+|---|---|---|
+| Get Involved (be a guest or submit a book) | `assets/be-a-guest.jpg` | `/get-involved` |
+| Slay and Spill the Book | `assets/slay-and-spill-cover.jpg` | `/slay-and-spill` |
+| Book Merch | `assets/bookalorian-merch.jpg` | `/shop` |
+| Podcast Production | `assets/podcast-production.jpg` | `/podcast-services` |
+
+The tiles are sized from the screen height (`--s` in `styles.css`) so the whole page, footer included, fits on a laptop screen without scrolling. Tile images are 800px square; keep any new ones the same. `assets/be-a-guest.jpg` and `assets/podcast-production.jpg` were made to match the show covers and can be swapped for designed images. The Get Involved page uses the same idea: the image size follows the screen height so it also fits without scrolling. The Spotify, Apple Podcasts and Amazon Music links live on the Listen page (`/episodes`), with the Litdulterous structured data.
+
+The menu has six links (Home, Listen, Get Involved, Shop, Production, Slay & Spill). Below about 1180px wide it uses smaller text so it stays on one line, and on phones it wraps onto two lines.
 
 ## Structure
 
@@ -99,3 +114,7 @@ Google Analytics (GA4), set up like the Betty & Bonny site. The measurement ID (
 ## Editing links
 
 All links are in `index.html`. Search for the platform name (e.g. `patreon`) to find each one.
+
+## Icon credits
+
+`assets/amazon-music.svg` is the Amazon icon from Font Awesome Free (https://fontawesome.com, icons licensed CC BY 4.0). Its credit is kept inside the file. The Spotify and Apple Podcasts icons come from Simple Icons (CC0).
