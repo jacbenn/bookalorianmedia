@@ -11,15 +11,30 @@ Website for Bookalorian Media: books, comedy and bookish merch.
 
 | Address | File | What's on it |
 |---|---|---|
-| `/` | `index.html` | Opening section, tiles for each area, socials |
+| `/` | `index.html` | Short intro, picture tiles for each area, the Podcasting Production banner, the Submit Your Book banner, socials |
 | `/podcast` | `podcast.html` | Litdulterous and its listen links |
 | `/episodes` | `episodes.html` + `episodes.js` | Every Litdulterous episode with a player, loaded from the RSS feed |
 | `/shop` | `shop.html` | Bookalorian Designs and the Etsy link |
-| `/podcast-services` | `podcast-services.html` + `services.js` | Podcast coaching & production: Riverside recording, packages, coaching, FAQ and the booking form (not in the menu; linked from the home page button) |
+| `/podcast-services` | `podcast-services.html` + `services.js` | Podcast coaching & production: Riverside recording, packages, coaching, FAQ and the booking form (not in the menu; linked from the Podcasting Production banner on the home page) |
 | `/slay-and-spill` | `slay-and-spill.html` | Book Slayers and Spill the Book, their Patreon and Substack (After the Slay, After the Book Spill), and Slay & Spill Media |
 | any other address | `404.html` | Page not found |
 
 Every page has the same header menu and footer. If you change the menu or footer, change it on every page; `npm run check` will tell you if they don't match.
+
+## Home page layout
+
+The home page follows the owner's sketch: two covers, a narrower Podcasting Production banner centred between the rows, two more covers, then the Submit Your Book banner underneath.
+
+| Tile | Image | Links to |
+|---|---|---|
+| The Author Affair | `assets/author-affair.jpg` | `/podcast` |
+| The Bookish Affair | `assets/bookish-affair.jpg` | `/podcast` |
+| Podcasting Production | text banner, no image | `/podcast-services` |
+| Slay and Spill the Book | `assets/slay-and-spill-cover.jpg` | `/slay-and-spill` |
+| Book Merch | `assets/bookalorian-merch.jpg` | `/shop` |
+| Submit Your Book | `assets/submit-your-book.jpg` | an email to bookalorianmedia@gmail.com (the `mailto:` link in `index.html`; swap it for a form link when there is one) |
+
+The tiles are sized from the screen height (`--tile` in `styles.css`) so the whole grid fits in the first view, and they stay two across on phones. Tile images are 800px square; keep any new ones the same. Both Affair tiles currently go to `/podcast`, which only covers Litdulterous, so they need their own pages or listen links once those exist.
 
 ## Structure
 
