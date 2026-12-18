@@ -34,7 +34,7 @@ The home page has the intro and four square picture tiles in a row (two by two o
 
 The tiles are sized from the screen height (`--s` in `styles.css`) so the whole page, footer included, fits on a laptop screen without scrolling. Tile images are 800px square; keep any new ones the same. `assets/be-a-guest.jpg` and `assets/podcast-production.jpg` were made to match the show covers and can be swapped for designed images. The Get Involved page uses the same idea: the image size follows the screen height so it also fits without scrolling. The Spotify, Apple Podcasts and Amazon Music links live on the Listen page (`/episodes`), with the Litdulterous structured data.
 
-The menu has six links (Home, Listen, Get Involved, Slay & Spill, Shop, Production). Below about 1180px wide it uses smaller text so it stays on one line, and on phones it wraps onto two lines.
+The menu has six links (Home, Listen, Get Involved, Shop, Production, Slay & Spill). Below about 1180px wide it uses smaller text so it stays on one line, and on phones it wraps onto two lines.
 
 ## Structure
 
