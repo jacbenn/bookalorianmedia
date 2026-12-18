@@ -12,11 +12,10 @@ Website for Bookalorian Media: books, comedy and bookish merch.
 | Address | File | What's on it |
 |---|---|---|
 | `/` | `index.html` | Short intro, picture tiles for each area, links to Podcasting Production and Submit Your Book, socials |
-| `/podcast` | `podcast.html` | Litdulterous and its listen links |
+| `/get-involved` | `get-involved.html` | Get Involved: the two Affair covers (both link to the guest sign-up Google Form for now) and the Submit Your Book image (opens an email to bookalorianmedia@gmail.com; swap the `mailto:` link for a form link when there is one), plus the "Am I the Litdulterous?" form. `/podcast` and `/submit-your-book` redirect here (`vercel.json`) |
 | `/episodes` | `episodes.html` + `episodes.js` | Every Litdulterous episode with a player, loaded from the RSS feed |
 | `/shop` | `shop.html` | Bookalorian Designs and the Etsy link |
 | `/podcast-services` | `podcast-services.html` + `services.js` | Podcast coaching & production: Riverside recording, packages, coaching, FAQ and the booking form ("Production" in the menu) |
-| `/submit-your-book` | `submit-your-book.html` | Authors submit a book for review and ARC requests: the artwork, a short note and a button that opens an email to bookalorianmedia@gmail.com (the `mailto:` link is on this page; swap it for a form link when there is one). "Submit a Book" in the menu |
 | `/slay-and-spill` | `slay-and-spill.html` | Book Slayers and Spill the Book, their Patreon and Substack (After the Slay, After the Book Spill), and Slay & Spill Media |
 | any other address | `404.html` | Page not found |
 
@@ -24,18 +23,17 @@ Every page has the same header menu and footer. If you change the menu or footer
 
 ## Home page layout
 
-On a laptop or desktop the home page has two columns: the intro and two links (Podcasting Production and Submit Your Book) on the left, and a 2x2 grid of covers on the right. On phones and portrait tablets it stacks: intro, the four covers, then the two links.
+The home page has the intro, three square picture tiles in a row, and one button (Podcasting Production). On phones the tiles stack two across, then the third on its own row.
 
 | Tile | Image | Links to |
 |---|---|---|
-| The Author Affair | `assets/author-affair.jpg` | `/podcast` |
-| The Bookish Affair | `assets/bookish-affair.jpg` | `/podcast` |
+| Get Involved (be a guest or submit a book) | `assets/be-a-guest.jpg` | `/get-involved` |
 | Slay and Spill the Book | `assets/slay-and-spill-cover.jpg` | `/slay-and-spill` |
 | Book Merch | `assets/bookalorian-merch.jpg` | `/shop` |
 
-The covers are sized from the screen height (`--tile` in `styles.css`) so the whole page fits in the first view on a laptop without scrolling, and they stay two across on phones. Tile images are 800px square; keep any new ones the same. `assets/submit-your-book.jpg` is shown on the Submit Your Book page. Both Affair tiles currently go to `/podcast`, which only covers Litdulterous, so they need their own pages or listen links once those exist.
+The tiles are sized from the screen height (`--s` in `styles.css`) so the whole page, footer included, fits on a laptop screen without scrolling. Tile images are 800px square; keep any new ones the same. `assets/be-a-guest.jpg` was made to match the show covers and can be swapped for a designed image. The Be a Guest page uses the same idea: the cover size follows the screen height so it also fits without scrolling. The Spotify, Apple Podcasts and Amazon Music links live on the Listen page (`/episodes`), with the Litdulterous structured data.
 
-The menu has seven links. Below about 1180px wide it uses smaller text so it stays on one line, and on phones it wraps onto two lines.
+The menu has six links (Home, Listen, Get Involved, Slay & Spill, Shop, Production). Below about 1180px wide it uses smaller text so it stays on one line, and on phones it wraps onto two lines.
 
 ## Structure
 
@@ -51,10 +49,10 @@ robots.txt            tells search engines they can crawl the site, and where th
 sitemap.xml           every page, for Google and other search engines
 scripts/check.mjs     site checks: links and files exist, https links, alt text, menu matches on every page
 .github/workflows/    CI: runs the checks and an HTML validator on every push and PR
-vercel.json           Vercel config (static site, clean URLs so /podcast serves podcast.html)
+vercel.json           Vercel config (static site, clean URLs so /get-involved serves get-involved.html, plus redirects from the old /podcast and /submit-your-book)
 ```
 
-It's plain HTML and CSS with no build step and nothing to install. Links use root paths like `/podcast`, so preview it with `npm start` rather than opening the files directly.
+It's plain HTML and CSS with no build step and nothing to install. Links use root paths like `/get-involved`, so preview it with `npm start` rather than opening the files directly.
 
 ## Changing the podcast feed
 

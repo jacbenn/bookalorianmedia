@@ -525,29 +525,22 @@ button.btn-ghost { color: var(--cream); }
 .listen-on .platform:hover { transform: translateY(-2px); }
 .listen-on .arrow { display: none; }
 
-/* BE A GUEST: one card per show */
-.guest-cards { max-width: 980px; margin: 0 auto; }
-.guest-card { text-align: center; display: flex; flex-direction: column; align-items: center; }
-.guest-card .card-art { width: 100%; max-width: clamp(200px, calc(100vh - 670px), 300px); aspect-ratio: 1 / 1; object-fit: cover; }
-.guest-card .card-title { font-size: 1.7rem; }
-.guest-card > p:not(.card-sub) { margin-bottom: 1.2rem; }
-.guest-card .btn { margin-top: auto; }
-.guest-more { max-width: 980px; margin: 1.6rem auto 0; text-align: center; color: var(--muted); }
-.guest-more .cta-row { margin-top: 0.8rem; }
+/* GET INVOLVED: the two Affair covers (be a guest) and the Submit Your Book image, big and in one row on a laptop */
+.gi-grid { --g: min(calc((100vw - 2.4rem - 1rem) / 2), 300px); display: grid; gap: 1.6rem; justify-content: center; }
+.gi-label { font-family: var(--serif); font-size: 0.75rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--pink-soft); text-align: center; margin-bottom: 0.8rem; }
+.gi-pair { display: grid; grid-template-columns: repeat(2, var(--g)); gap: 1rem; }
+.gi-group--book .gi-item { width: var(--g); margin: 0 auto; }
+.gi-item { text-align: center; }
+.gi-item .card-art { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; margin: 0; }
+.gi-title { font-size: 1.3rem; margin: 0.7rem 0 0.2rem; text-shadow: none; }
+.gi-item p { color: var(--muted); font-size: 0.92rem; margin: 0 auto; max-width: 22rem; }
+.guest-more { margin: 1.2rem auto 0; text-align: center; color: var(--muted); }
 .inline-link { color: var(--pink-soft); text-decoration: underline; text-underline-offset: 3px; }
-
-/* Be a Guest fits one desktop screen: big covers, no card panel, size follows the screen height */
-@media (min-width: 901px) {
-  .cards-section .guest-cards { gap: 2.5rem; }
-  .cards-section .guest-card { padding: 0; background: none; border: 0; }
-  .guest-card .card-art { width: clamp(150px, calc(100vh - 515px), 420px) !important; max-width: none; margin: 0 auto 0.8rem; }
-  .guest-card .card-sub { display: none; }
-  .guest-card .card-title { font-size: 1.6rem; margin-bottom: 0.2rem; }
-  .guest-card > p:not(.card-sub) { margin-bottom: 0; font-size: 0.98rem; max-width: 26rem; }
-  .guest-more { margin-top: 0.9rem; }
-}
 .guest-link { display: block; border-radius: 12px; transition: transform .2s, box-shadow .2s; }
 .guest-link:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(255, 45, 138, 0.25); }
 .guest-link:focus-visible { outline: 2px solid var(--pink); outline-offset: 4px; }
-.guest-card > p.guest-hint { color: var(--pink-soft); font-family: var(--serif); font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--pink-soft); margin: 0.2rem 0 0; }
-.guest-hint::after { content: " \2197"; }
+@media (min-width: 901px) {
+  .gi-grid { --g: clamp(130px, min(calc(100vh - 558px), calc((100vw - 10rem) / 3)), 380px); grid-template-columns: auto auto; column-gap: 3rem; align-items: start; }
+  .gi-title { font-size: 1.45rem; }
+  .guest-more { margin-top: 0.9rem; }
+}
