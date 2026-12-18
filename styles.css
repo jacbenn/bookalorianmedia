@@ -534,7 +534,7 @@ button.btn-ghost { color: var(--cream); }
 
 /* GET INVOLVED: the two Affair covers (be a guest) and the Submit Your Book image, big and in one row on a laptop */
 .gi-grid { --g: min(calc((100vw - 2.4rem - 1rem) / 2), 300px); display: grid; gap: 1.6rem; justify-content: center; }
-.gi-label { font-family: var(--serif); font-size: 0.75rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--pink-soft); text-align: center; margin-bottom: 0.8rem; }
+.gi-label { font-family: var(--serif); font-size: 1.05rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--pink-soft); text-align: center; margin-bottom: 0.8rem; }
 .gi-pair { display: grid; grid-template-columns: repeat(2, var(--g)); gap: 1rem; }
 .gi-group--book .gi-item { width: var(--g); margin: 0 auto; }
 .gi-item { text-align: center; }
