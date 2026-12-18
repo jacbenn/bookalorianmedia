@@ -113,3 +113,7 @@ Google Analytics (GA4), set up like the Betty & Bonny site. The measurement ID (
 ## Editing links
 
 All links are in `index.html`. Search for the platform name (e.g. `patreon`) to find each one.
+
+## Icon credits
+
+`assets/amazon-music.svg` is the Amazon icon from Font Awesome Free (https://fontawesome.com, icons licensed CC BY 4.0). Its credit is kept inside the file. The Spotify and Apple Podcasts icons come from Simple Icons (CC0).
