@@ -157,8 +157,14 @@ h3 { font-family: var(--display); font-weight: 700; font-size: 1.6rem; line-heig
 .tile-copy { color: var(--muted); flex: 1; }
 .tile-cta { font-family: var(--serif); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--pink); margin-top: 0.4rem; }
 
-/* HOME ART GRID: two covers, a full-width Production banner, two more covers, then the submit banner */
-.art-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; max-width: 880px; margin: 1.6rem auto 0; }
+/* HOME ART GRID: two covers, a narrower centred Production banner, two more covers, then the submit banner.
+   Tile size is worked out from the screen height so the whole grid fits in the first view. */
+.art-grid {
+  --gap: 0.9rem;
+  --tile: clamp(120px, min(calc((100vh - 345px) / 2), calc((100vw - 2.4rem - var(--gap)) / 2)), 400px);
+  display: grid; grid-template-columns: repeat(2, var(--tile)); gap: var(--gap);
+  justify-content: center; margin: 0.4rem auto 0;
+}
 .art-tile, .art-banner, .art-submit {
   display: block; border-radius: 18px; border: 1px solid var(--line); overflow: hidden;
   transition: transform .2s, border-color .2s, box-shadow .2s;
@@ -168,13 +174,24 @@ h3 { font-family: var(--display); font-weight: 700; font-size: 1.6rem; line-heig
 .art-tile { background: #000; }
 .art-tile img, .art-submit img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; }
 .art-banner {
-  grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 0.35rem; text-align: center; padding: 1.8rem 1.4rem;
+  grid-column: 1 / -1; justify-self: center; width: 70%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 0.2rem; text-align: center; padding: 0.9rem 1rem;
   background: linear-gradient(160deg, rgba(255, 45, 138, 0.10), rgba(20, 12, 17, 0.85) 50%);
 }
-.art-banner-title { font-family: var(--display); font-weight: 700; font-size: clamp(1.6rem, 4vw, 2.2rem); line-height: 1.15; }
-.art-banner .tile-copy { flex: 0 0 auto; max-width: 34rem; }
-.art-submit { max-width: 420px; margin: 1.4rem auto 0; background: #000; }
+.art-banner-title { font-family: var(--display); font-weight: 700; font-size: clamp(1.25rem, 3vw, 1.7rem); line-height: 1.15; }
+.art-banner .tile-copy { flex: 0 0 auto; font-size: 0.9rem; line-height: 1.35; }
+.art-banner .tile-cta { margin-top: 0.1rem; font-size: 0.72rem; }
+.art-submit { width: min(300px, 100%); margin: 1.4rem auto 0; background: #000; }
+
+/* Home intro: kept short so the grid fits on screen */
+.hero.hero-compact { padding-top: 0.9rem; }
+.hero.hero-compact h1 { font-size: clamp(1.9rem, 4vw, 2.7rem); }
+.hero.hero-compact .hero-tagline { margin-top: 0.3rem; font-size: 0.95rem; max-width: 46rem; }
+@media (max-height: 800px) and (min-width: 801px) {
+  .art-grid { --tile: clamp(120px, min(calc((100vh - 380px) / 2), calc((100vw - 2.4rem - var(--gap)) / 2)), 400px); }
+}
+main > .hero-compact + .tiles-section { padding-top: 0.6rem; padding-bottom: 1.2rem; }
 
 /* CARDS */
 .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.6rem; margin-top: 0.5rem; }
@@ -351,11 +368,11 @@ h3 { font-family: var(--display); font-weight: 700; font-size: 1.6rem; line-heig
   .platform { justify-content: center; text-align: center; padding: 0.75rem 0.4rem; font-size: 0.85rem; line-height: 1.25; }
   .platform:hover { transform: translateY(-2px); }
   .platform .arrow { display: none; }
-  .art-grid { gap: 0.8rem; }
+  .art-grid { --gap: 0.6rem; }
   }
 @media (max-width: 560px) {
-  .art-grid { grid-template-columns: 1fr; max-width: 420px; }
-  .art-banner { padding: 1.4rem 1rem; }
+  .art-banner { width: 100%; }
+  .art-submit { width: min(260px, 100%); }
 }
 @media (max-width: 700px) {
   .footer { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 0.6rem; padding: 1.2rem 1rem; }
