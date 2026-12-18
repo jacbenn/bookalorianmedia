@@ -23,15 +23,16 @@ Every page has the same header menu and footer. If you change the menu or footer
 
 ## Home page layout
 
-The home page has the intro, three square picture tiles in a row, and one button (Podcasting Production). On phones the tiles stack two across, then the third on its own row.
+The home page has the intro and four square picture tiles in a row (two by two on phones). There are no buttons.
 
 | Tile | Image | Links to |
 |---|---|---|
 | Get Involved (be a guest or submit a book) | `assets/be-a-guest.jpg` | `/get-involved` |
 | Slay and Spill the Book | `assets/slay-and-spill-cover.jpg` | `/slay-and-spill` |
 | Book Merch | `assets/bookalorian-merch.jpg` | `/shop` |
+| Podcast Production | `assets/podcast-production.jpg` | `/podcast-services` |
 
-The tiles are sized from the screen height (`--s` in `styles.css`) so the whole page, footer included, fits on a laptop screen without scrolling. Tile images are 800px square; keep any new ones the same. `assets/be-a-guest.jpg` was made to match the show covers and can be swapped for a designed image. The Be a Guest page uses the same idea: the cover size follows the screen height so it also fits without scrolling. The Spotify, Apple Podcasts and Amazon Music links live on the Listen page (`/episodes`), with the Litdulterous structured data.
+The tiles are sized from the screen height (`--s` in `styles.css`) so the whole page, footer included, fits on a laptop screen without scrolling. Tile images are 800px square; keep any new ones the same. `assets/be-a-guest.jpg` and `assets/podcast-production.jpg` were made to match the show covers and can be swapped for designed images. The Get Involved page uses the same idea: the image size follows the screen height so it also fits without scrolling. The Spotify, Apple Podcasts and Amazon Music links live on the Listen page (`/episodes`), with the Litdulterous structured data.
 
 The menu has six links (Home, Listen, Get Involved, Slay & Spill, Shop, Production). Below about 1180px wide it uses smaller text so it stays on one line, and on phones it wraps onto two lines.
 

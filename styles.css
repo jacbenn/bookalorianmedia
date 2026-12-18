@@ -154,7 +154,6 @@ h3 { font-family: var(--display); font-weight: 700; font-size: 1.6rem; line-heig
 .home-intro h1 { font-size: clamp(1.9rem, 7vw, 2.7rem); }
 .home-intro .tagline { margin: 0.3rem auto 0; font-size: 0.95rem; max-width: 38rem; }
 .art-grid { display: grid; grid-template-columns: repeat(2, var(--s)); gap: var(--gap); justify-content: center; }
-.art-grid > :nth-child(3) { grid-column: 1 / -1; justify-self: center; width: var(--s); }
 .art-tile {
   display: block; border-radius: 18px; border: 1px solid var(--line); overflow: hidden; background: #000;
   transition: transform .2s, border-color .2s, box-shadow .2s;
@@ -167,13 +166,12 @@ h3 { font-family: var(--display); font-weight: 700; font-size: 1.6rem; line-heig
 @media (min-width: 901px) {
   .home {
     --gap: 1.2rem;
-    --s: clamp(150px, min(calc(100vh - 410px), calc((100vw - 8rem - 2 * var(--gap)) / 3)), 380px);
+    --s: clamp(150px, min(calc(100vh - 345px), calc((100vw - 8rem - 3 * var(--gap)) / 4)), 380px);
     gap: 1.5rem; padding: 1rem clamp(1.2rem, 3vw, 3rem); box-sizing: border-box; width: 100%;
   }
   .home-intro h1 { font-size: clamp(2.2rem, 3.6vw, 3.4rem); }
   .home-intro .tagline { font-size: 1.1rem; }
-  .art-grid { grid-template-columns: repeat(3, var(--s)); }
-  .art-grid > :nth-child(3) { grid-column: auto; width: auto; justify-self: stretch; }
+  .art-grid { grid-template-columns: repeat(4, var(--s)); }
 }
 @media (min-width: 901px) and (min-height: 560px) {
   body:has(.home) > main { display: flex; flex-direction: column; justify-content: center; min-height: 0; }
@@ -549,7 +547,7 @@ button.btn-ghost { color: var(--cream); }
 .guest-link:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(255, 45, 138, 0.25); }
 .guest-link:focus-visible { outline: 2px solid var(--pink); outline-offset: 4px; }
 @media (min-width: 901px) {
-  .gi-grid { --g: clamp(130px, min(calc(100vh - 422px), calc((100vw - 10rem) / 3)), 380px); grid-template-columns: auto auto; column-gap: clamp(3rem, 6vw, 6rem); align-items: start; }
+  .gi-grid { --g: clamp(130px, min(calc(100vh - 380px), calc((100vw - 10rem) / 3)), 380px); grid-template-columns: auto auto; column-gap: clamp(3rem, 6vw, 6rem); align-items: start; }
   .gi-title { font-size: 1.45rem; }
   .guest-more { margin-top: 0.9rem; }
 }
