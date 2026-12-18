@@ -171,9 +171,9 @@ h3 { font-family: var(--display); font-weight: 700; font-size: 1.6rem; line-heig
 @media (min-width: 901px) {
   .home {
     --gap: 1.2rem;
-    --tile: clamp(150px, calc((100vh - 140px) / 2), 420px);
+    --tile: clamp(150px, calc((100vh - 230px) / 2), 420px);
     grid-template-columns: minmax(0, 1fr) auto; column-gap: clamp(2rem, 5vw, 5rem); align-items: center; justify-content: stretch;
-    max-width: 1500px; margin: 0 auto; padding: 1.5rem clamp(1.2rem, 3vw, 3rem);
+    max-width: 1500px; margin: 0 auto; padding: 1rem clamp(1.2rem, 3vw, 3rem); box-sizing: border-box;
   }
   .home-side { display: block; min-width: 0; }
   .art-grid { display: grid; grid-template-columns: repeat(2, var(--tile)); gap: var(--gap); }
@@ -181,6 +181,11 @@ h3 { font-family: var(--display); font-weight: 700; font-size: 1.6rem; line-heig
   .home-intro h1 { font-size: clamp(2.4rem, 4.2vw, 4rem); }
   .home-intro .tagline { margin: 0.8rem 0 0; font-size: 1.15rem; max-width: 30rem; }
   .home-links { margin-top: 1.6rem; justify-content: flex-start; }
+}
+/* Desktop: covers are sized from the screen height (minus menu and footer) so the whole page, footer included, fits without scrolling */
+@media (min-width: 901px) and (min-height: 560px) {
+  body:has(.home) > main { display: flex; flex-direction: column; justify-content: center; min-height: 0; }
+  .home { --tile: clamp(150px, calc((100vh - 250px) / 2), 420px); width: 100%; }
 }
 
 /* CARDS */
