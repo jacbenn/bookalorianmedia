@@ -140,52 +140,43 @@ h3 { font-family: var(--display); font-weight: 700; font-size: 1.6rem; line-heig
 .page-hero-art { display: block; width: min(260px, 60vw); height: auto; margin: 1.1rem auto 0.25rem; border-radius: 18px; box-shadow: 0 0 0 1px var(--line), 0 20px 60px rgba(255, 45, 138, 0.2); }
 .page-hero--tall { min-height: 55vh; display: flex; flex-direction: column; justify-content: center; }
 
-/* HOME: intro and two links on the left, a 2x2 grid of covers on the right.
-   On phones it stacks: intro, covers, links. On a laptop the cover size comes from the
-   screen height (--tile) so everything fits in the first view without scrolling. */
+/* HOME: three picture tiles (be a guest, Slay & Spill, merch) with the intro above and a few buttons below.
+   On a laptop the tile size comes from the screen height (--s) so the page, footer included, fits
+   without scrolling; on phones it stacks and scrolls. */
 .nowrap { white-space: nowrap; }
 .submit-cta { margin-top: 1.4rem; }
 .home {
   --gap: 0.9rem;
-  --tile: min(calc((100vw - 2.4rem - var(--gap)) / 2), 330px);
-  display: grid; grid-template-columns: repeat(2, var(--tile)); gap: var(--gap);
-  justify-content: center; padding: 1rem 1.2rem 1.6rem;
+  --s: min(calc((100vw - 2.4rem - var(--gap)) / 2), 300px);
+  display: flex; flex-direction: column; align-items: center; gap: 1.3rem; padding: 1rem 1.2rem 1.6rem;
 }
-.home-side, .art-grid { display: contents; }
-.home-intro { grid-column: 1 / -1; text-align: center; }
+.home-intro { text-align: center; }
 .home-intro h1 { font-size: clamp(1.9rem, 7vw, 2.7rem); }
-.home-intro .tagline { margin: 0.3rem auto 0; font-size: 0.95rem; }
-.art-grid > :nth-child(1) { order: 1; }
-.art-grid > :nth-child(2) { order: 2; }
-.art-grid > :nth-child(3) { order: 3; }
-.art-grid > :nth-child(4) { order: 4; }
-.home-links { grid-column: 1 / -1; order: 5; margin-top: 0.6rem; }
+.home-intro .tagline { margin: 0.3rem auto 0; font-size: 0.95rem; max-width: 38rem; }
+.art-grid { display: grid; grid-template-columns: repeat(2, var(--s)); gap: var(--gap); justify-content: center; }
+.art-grid > :nth-child(3) { grid-column: 1 / -1; justify-self: center; width: var(--s); }
 .art-tile {
   display: block; border-radius: 18px; border: 1px solid var(--line); overflow: hidden; background: #000;
   transition: transform .2s, border-color .2s, box-shadow .2s;
 }
 .art-tile:hover { transform: translateY(-4px); border-color: var(--pink); box-shadow: 0 20px 50px rgba(255, 45, 138, 0.2); }
 .art-tile:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
-.art-tile img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; }
+.art-tile > img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; }
+.home-links { justify-content: center; }
 
 @media (min-width: 901px) {
   .home {
     --gap: 1.2rem;
-    --tile: clamp(150px, calc((100vh - 230px) / 2), 420px);
-    grid-template-columns: minmax(0, 1fr) auto; column-gap: clamp(2rem, 5vw, 5rem); align-items: center; justify-content: stretch;
-    max-width: 1500px; margin: 0 auto; padding: 1rem clamp(1.2rem, 3vw, 3rem); box-sizing: border-box;
+    --s: clamp(150px, min(calc(100vh - 410px), calc((100vw - 8rem - 2 * var(--gap)) / 3)), 380px);
+    gap: 1.5rem; padding: 1rem clamp(1.2rem, 3vw, 3rem); box-sizing: border-box; width: 100%;
   }
-  .home-side { display: block; min-width: 0; }
-  .art-grid { display: grid; grid-template-columns: repeat(2, var(--tile)); gap: var(--gap); }
-  .home-intro { text-align: left; }
-  .home-intro h1 { font-size: clamp(2.4rem, 4.2vw, 4rem); }
-  .home-intro .tagline { margin: 0.8rem 0 0; font-size: 1.15rem; max-width: 30rem; }
-  .home-links { margin-top: 1.6rem; justify-content: flex-start; }
+  .home-intro h1 { font-size: clamp(2.2rem, 3.6vw, 3.4rem); }
+  .home-intro .tagline { font-size: 1.1rem; }
+  .art-grid { grid-template-columns: repeat(3, var(--s)); }
+  .art-grid > :nth-child(3) { grid-column: auto; width: auto; justify-self: stretch; }
 }
-/* Desktop: covers are sized from the screen height (minus menu and footer) so the whole page, footer included, fits without scrolling */
 @media (min-width: 901px) and (min-height: 560px) {
   body:has(.home) > main { display: flex; flex-direction: column; justify-content: center; min-height: 0; }
-  .home { --tile: clamp(150px, calc((100vh - 250px) / 2), 420px); width: 100%; }
 }
 
 /* CARDS */
@@ -285,7 +276,7 @@ h3 { font-family: var(--display); font-weight: 700; font-size: 1.6rem; line-heig
   /* Litdulterous artwork and Shop picture sized to the screen height */
   main > .podcast { grid-template-columns: auto minmax(0, 1fr); }
   main > .podcast .podcast-art img { width: clamp(260px, calc(100vh - 360px), 520px); }
-  main > .page-hero .page-hero-art { width: clamp(200px, calc(100vh - 475px), 420px); }
+  main > .page-hero .page-hero-art { width: clamp(200px, calc(100vh - 520px), 420px); }
 }
 
 /* RESPONSIVE */
@@ -524,4 +515,36 @@ button.btn-ghost { color: var(--cream); }
   .get-involved-title { display: none; }
   .get-involved-links { gap: 0.5rem; }
   .get-involved-links .btn { padding: 0.95rem 0.4rem; font-size: 0.72rem; letter-spacing: 0.06em; }
+}
+
+/* LISTEN: where to listen on an app, above the episode list */
+.listen-on { max-width: 640px; margin: 0 auto 1.8rem; text-align: center; }
+.listen-on .get-involved-title { margin-bottom: 0.6rem; }
+.listen-on .platforms { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
+.listen-on .platform { justify-content: center; text-align: center; padding: 0.7rem 0.5rem; font-size: 0.9rem; line-height: 1.25; }
+.listen-on .platform:hover { transform: translateY(-2px); }
+.listen-on .arrow { display: none; }
+
+/* BE A GUEST: one card per show */
+.guest-cards { max-width: 980px; margin: 0 auto; }
+.guest-card { text-align: center; display: flex; flex-direction: column; align-items: center; }
+.guest-card .card-art { width: 100%; max-width: clamp(200px, calc(100vh - 670px), 300px); aspect-ratio: 1 / 1; object-fit: cover; }
+.guest-card .card-title { font-size: 1.7rem; }
+.guest-card > p:not(.card-sub) { margin-bottom: 1.2rem; }
+.guest-card .btn { margin-top: auto; }
+.guest-more { max-width: 980px; margin: 1.6rem auto 0; text-align: center; color: var(--muted); }
+.guest-more .cta-row { margin-top: 0.8rem; }
+.inline-link { color: var(--pink-soft); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Be a Guest fits one desktop screen: cover on the left, text on the right, cover size follows the screen height */
+@media (min-width: 901px) {
+  .guest-cards { max-width: 1100px; }
+  .cards-section .guest-card { padding: 1.3rem 1.5rem; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1.4rem; align-content: center; align-items: center; text-align: left; }
+  .guest-card .card-art { grid-row: 1 / span 4; width: clamp(130px, calc(100vh - 560px), 280px); max-width: none; margin: 0; }
+  .guest-card > :not(.card-art) { grid-column: 2; }
+  .guest-card .card-title { font-size: 1.55rem; }
+  .guest-card .card-sub { margin: 0.2rem 0 0.5rem; }
+  .guest-card > p:not(.card-sub) { margin-bottom: 0.9rem; font-size: 0.95rem; }
+  .guest-card .btn { margin-top: 0; justify-self: start; white-space: nowrap; padding: 0.8rem 1.4rem; }
+  .guest-more { margin-top: 1rem; }
 }
