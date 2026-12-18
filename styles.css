@@ -68,6 +68,11 @@ em { font-style: normal; color: var(--pink); }
 }
 .nav nav a:hover { color: var(--pink); }
 .nav nav a[aria-current="page"] { color: var(--pink); border-bottom: 1px solid var(--pink); padding-bottom: 2px; }
+/* Seven menu links: tighten them on tablets and small laptops so they stay on one line */
+@media (min-width: 801px) and (max-width: 1180px) {
+  .nav nav { gap: 0.9rem; }
+  .nav nav a { font-size: 0.7rem; letter-spacing: 0.1em; }
+}
 
 /* TYPE */
 .eyebrow {
@@ -135,15 +140,11 @@ h3 { font-family: var(--display); font-weight: 700; font-size: 1.6rem; line-heig
 .page-hero-art { display: block; width: min(260px, 60vw); height: auto; margin: 1.1rem auto 0.25rem; border-radius: 18px; box-shadow: 0 0 0 1px var(--line), 0 20px 60px rgba(255, 45, 138, 0.2); }
 .page-hero--tall { min-height: 55vh; display: flex; flex-direction: column; justify-content: center; }
 
-/* HOME: text styles used inside the Production banner */
+/* HOME: intro and two links on the left, a 2x2 grid of covers on the right.
+   On phones it stacks: intro, covers, links. On a laptop the cover size comes from the
+   screen height (--tile) so everything fits in the first view without scrolling. */
 .nowrap { white-space: nowrap; }
-.tile-copy { color: var(--muted); flex: 1; }
-.tile-cta { font-family: var(--serif); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--pink); margin-top: 0.4rem; }
-
-/* HOME: intro, Production banner and Submit banner on the left, a 2x2 grid of covers on the right.
-   On phones it all stacks in the order of the owner's sketch: intro, two covers, Production banner,
-   two covers, Submit banner. On a laptop the cover size comes from the screen height (--tile) so
-   everything fits in the first view. */
+.submit-cta { margin-top: 1.4rem; }
 .home {
   --gap: 0.9rem;
   --tile: min(calc((100vw - 2.4rem - var(--gap)) / 2), 330px);
@@ -156,44 +157,30 @@ h3 { font-family: var(--display); font-weight: 700; font-size: 1.6rem; line-heig
 .home-intro .tagline { margin: 0.3rem auto 0; font-size: 0.95rem; }
 .art-grid > :nth-child(1) { order: 1; }
 .art-grid > :nth-child(2) { order: 2; }
-.art-grid > :nth-child(3) { order: 4; }
-.art-grid > :nth-child(4) { order: 5; }
-.art-banner { order: 3; }
-.art-submit { order: 6; }
-.art-tile, .art-banner, .art-submit {
-  display: block; border-radius: 18px; border: 1px solid var(--line); overflow: hidden;
+.art-grid > :nth-child(3) { order: 3; }
+.art-grid > :nth-child(4) { order: 4; }
+.home-links { grid-column: 1 / -1; order: 5; margin-top: 0.6rem; }
+.art-tile {
+  display: block; border-radius: 18px; border: 1px solid var(--line); overflow: hidden; background: #000;
   transition: transform .2s, border-color .2s, box-shadow .2s;
 }
-.art-tile:hover, .art-banner:hover, .art-submit:hover { transform: translateY(-4px); border-color: var(--pink); box-shadow: 0 20px 50px rgba(255, 45, 138, 0.2); }
-.art-tile:focus-visible, .art-banner:focus-visible, .art-submit:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
-.art-tile { background: #000; }
-.art-tile img, .art-submit img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; }
-.art-banner {
-  grid-column: 1 / -1;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 0.2rem; text-align: center; padding: 0.9rem 1rem;
-  background: linear-gradient(160deg, rgba(255, 45, 138, 0.10), rgba(20, 12, 17, 0.85) 50%);
-}
-.art-banner-title { font-family: var(--display); font-weight: 700; font-size: clamp(1.25rem, 3vw, 1.7rem); line-height: 1.15; }
-.art-banner .tile-copy { flex: 0 0 auto; font-size: 0.9rem; line-height: 1.35; }
-.art-banner .tile-cta { margin-top: 0.1rem; font-size: 0.72rem; }
-.art-submit { grid-column: 1 / -1; justify-self: center; width: min(280px, 100%); margin-top: 0.6rem; background: #000; }
+.art-tile:hover { transform: translateY(-4px); border-color: var(--pink); box-shadow: 0 20px 50px rgba(255, 45, 138, 0.2); }
+.art-tile:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
+.art-tile img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; }
 
 @media (min-width: 901px) {
   .home {
-    --gap: 1rem;
+    --gap: 1.2rem;
     --tile: clamp(150px, calc((100vh - 140px) / 2), 420px);
-    grid-template-columns: minmax(0, 1fr) auto; column-gap: 2rem; align-items: start; justify-content: stretch;
+    grid-template-columns: minmax(0, 1fr) auto; column-gap: clamp(2rem, 5vw, 5rem); align-items: center; justify-content: stretch;
     max-width: 1500px; margin: 0 auto; padding: 1.5rem clamp(1.2rem, 3vw, 3rem);
   }
-  .home-side { display: flex; flex-direction: column; gap: 1.1rem; min-width: 0; }
+  .home-side { display: block; min-width: 0; }
   .art-grid { display: grid; grid-template-columns: repeat(2, var(--tile)); gap: var(--gap); }
   .home-intro { text-align: left; }
-  .home-intro h1 { font-size: clamp(2.2rem, 3.4vw, 3.2rem); }
-  .home-intro .tagline { margin: 0.5rem 0 0; font-size: 1.05rem; max-width: 30rem; }
-  .art-banner { align-items: flex-start; text-align: left; padding: 1.1rem 1.3rem; }
-  .art-banner-title { font-size: clamp(1.4rem, 2vw, 1.8rem); }
-  .art-submit { width: min(100%, calc(2 * var(--tile) + var(--gap) - 280px)); margin-top: 0; }
+  .home-intro h1 { font-size: clamp(2.4rem, 4.2vw, 4rem); }
+  .home-intro .tagline { margin: 0.8rem 0 0; font-size: 1.15rem; max-width: 30rem; }
+  .home-links { margin-top: 1.6rem; justify-content: flex-start; }
 }
 
 /* CARDS */
