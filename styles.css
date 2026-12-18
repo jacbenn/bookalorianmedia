@@ -518,7 +518,8 @@ button.btn-ghost { color: var(--cream); }
 }
 
 /* LISTEN: where to listen on an app, above the episode list */
-.listen-on { max-width: 640px; margin: 0 auto; padding-top: 1rem; padding-bottom: 0; text-align: center; }
+.listen-on { max-width: 640px; margin: 0 auto; padding-top: 0.4rem; padding-bottom: 0; text-align: center; }
+.page-hero:has(+ .listen-on) .tagline { margin-bottom: 0.6rem; }
 .listen-on + .episodes-section { padding-top: 1.2rem; }
 .listen-on .get-involved-title { margin-bottom: 0.6rem; }
 .listen-on .platforms { display: flex; justify-content: center; gap: 1rem; }
