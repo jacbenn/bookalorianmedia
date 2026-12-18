@@ -536,15 +536,17 @@ button.btn-ghost { color: var(--cream); }
 .guest-more .cta-row { margin-top: 0.8rem; }
 .inline-link { color: var(--pink-soft); text-decoration: underline; text-underline-offset: 3px; }
 
-/* Be a Guest fits one desktop screen: cover on the left, text on the right, cover size follows the screen height */
+/* Be a Guest fits one desktop screen: the cover size follows the screen height */
 @media (min-width: 901px) {
-  .guest-cards { max-width: 1100px; }
-  .cards-section .guest-card { padding: 1.3rem 1.5rem; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1.4rem; align-content: center; align-items: center; text-align: left; }
-  .guest-card .card-art { grid-row: 1 / span 4; width: clamp(130px, calc(100vh - 560px), 280px); max-width: none; margin: 0; }
-  .guest-card > :not(.card-art) { grid-column: 2; }
+  .cards-section .guest-card { padding: 1.3rem 1.5rem 1.4rem; }
+  .guest-card .card-art { width: clamp(100px, calc(100vh - 620px), 300px) !important; max-width: none; margin: 0 auto 0.9rem; }
   .guest-card .card-title { font-size: 1.55rem; }
   .guest-card .card-sub { margin: 0.2rem 0 0.5rem; }
-  .guest-card > p:not(.card-sub) { margin-bottom: 0.9rem; font-size: 0.95rem; }
-  .guest-card .btn { margin-top: 0; justify-self: start; white-space: nowrap; padding: 0.8rem 1.4rem; }
+  .guest-card > p:not(.card-sub) { margin-bottom: 0.7rem; font-size: 0.95rem; }
   .guest-more { margin-top: 1rem; }
 }
+.guest-link { display: block; border-radius: 12px; transition: transform .2s, box-shadow .2s; }
+.guest-link:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(255, 45, 138, 0.25); }
+.guest-link:focus-visible { outline: 2px solid var(--pink); outline-offset: 4px; }
+.guest-card > p.guest-hint { color: var(--pink-soft); font-family: var(--serif); font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--pink-soft); margin: 0.2rem 0 0; }
+.guest-hint::after { content: " \2197"; }
