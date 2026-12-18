@@ -157,6 +157,25 @@ h3 { font-family: var(--display); font-weight: 700; font-size: 1.6rem; line-heig
 .tile-copy { color: var(--muted); flex: 1; }
 .tile-cta { font-family: var(--serif); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--pink); margin-top: 0.4rem; }
 
+/* HOME ART GRID: two covers, a full-width Production banner, two more covers, then the submit banner */
+.art-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; max-width: 880px; margin: 1.6rem auto 0; }
+.art-tile, .art-banner, .art-submit {
+  display: block; border-radius: 18px; border: 1px solid var(--line); overflow: hidden;
+  transition: transform .2s, border-color .2s, box-shadow .2s;
+}
+.art-tile:hover, .art-banner:hover, .art-submit:hover { transform: translateY(-4px); border-color: var(--pink); box-shadow: 0 20px 50px rgba(255, 45, 138, 0.2); }
+.art-tile:focus-visible, .art-banner:focus-visible, .art-submit:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
+.art-tile { background: #000; }
+.art-tile img, .art-submit img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; }
+.art-banner {
+  grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 0.35rem; text-align: center; padding: 1.8rem 1.4rem;
+  background: linear-gradient(160deg, rgba(255, 45, 138, 0.10), rgba(20, 12, 17, 0.85) 50%);
+}
+.art-banner-title { font-family: var(--display); font-weight: 700; font-size: clamp(1.6rem, 4vw, 2.2rem); line-height: 1.15; }
+.art-banner .tile-copy { flex: 0 0 auto; max-width: 34rem; }
+.art-submit { max-width: 420px; margin: 1.4rem auto 0; background: #000; }
+
 /* CARDS */
 .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.6rem; margin-top: 0.5rem; }
 .card {
@@ -332,7 +351,12 @@ h3 { font-family: var(--display); font-weight: 700; font-size: 1.6rem; line-heig
   .platform { justify-content: center; text-align: center; padding: 0.75rem 0.4rem; font-size: 0.85rem; line-height: 1.25; }
   .platform:hover { transform: translateY(-2px); }
   .platform .arrow { display: none; }
+  .art-grid { gap: 0.8rem; }
   }
+@media (max-width: 560px) {
+  .art-grid { grid-template-columns: 1fr; max-width: 420px; }
+  .art-banner { padding: 1.4rem 1rem; }
+}
 @media (max-width: 700px) {
   .footer { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 0.6rem; padding: 1.2rem 1rem; }
   .footer > p:first-child, .footer .small { justify-self: center; }
