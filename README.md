@@ -12,7 +12,7 @@ Website for Bookalorian Media: books, comedy and bookish merch.
 | Address | File | What's on it |
 |---|---|---|
 | `/` | `index.html` | Short intro, picture tiles for each area, links to Podcasting Production and Submit Your Book, socials |
-| `/get-involved` | `get-involved.html` | Get Involved: the two Affair covers (both link to the guest sign-up Google Form for now) and the Submit Your Book image (opens an email to bookalorianmedia@gmail.com; swap the `mailto:` link for a form link when there is one), plus the "Am I the Litdulterous?" form. `/podcast` and `/submit-your-book` redirect here (`vercel.json`) |
+| `/get-involved` | `get-involved.html` | Get Involved: the two Affair covers (the Author Affair and Bookish Affair covers each link to their own guest sign-up Google Form) and the Submit Your Book image (opens the book submission Google Form), plus the "Am I the Litdulterous?" form. `/podcast` and `/submit-your-book` redirect here (`vercel.json`) |
 | `/episodes` | `episodes.html` + `episodes.js` | Every Litdulterous episode with a player, loaded from the RSS feed |
 | `/shop` | `shop.html` | Bookalorian Designs and the Etsy link |
 | `/podcast-services` | `podcast-services.html` + `services.js` | Podcast coaching & production: Riverside recording, packages, coaching, FAQ and the booking form ("Production" in the menu) |
@@ -49,10 +49,10 @@ robots.txt            tells search engines they can crawl the site, and where th
 sitemap.xml           every page, for Google and other search engines
 scripts/check.mjs     site checks: links and files exist, https links, alt text, menu matches on every page
 .github/workflows/    CI: runs the checks and an HTML validator on every push and PR
-vercel.json           Vercel config (static site, clean URLs so /get-involved serves get-involved.html, plus redirects from the old /podcast and /submit-your-book)
+vercel.json           Vercel config (static site, clean URLs so /podcast serves podcast.html)
 ```
 
-It's plain HTML and CSS with no build step and nothing to install. Links use root paths like `/get-involved`, so preview it with `npm start` rather than opening the files directly.
+It's plain HTML and CSS with no build step and nothing to install. Links use root paths like `/podcast`, so preview it with `npm start` rather than opening the files directly.
 
 ## Changing the podcast feed
 

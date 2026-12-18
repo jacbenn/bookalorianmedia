@@ -521,10 +521,14 @@ button.btn-ghost { color: var(--cream); }
 .listen-on { max-width: 640px; margin: 0 auto; padding-top: 1rem; padding-bottom: 0; text-align: center; }
 .listen-on + .episodes-section { padding-top: 1.2rem; }
 .listen-on .get-involved-title { margin-bottom: 0.6rem; }
-.listen-on .platforms { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
-.listen-on .platform { justify-content: center; text-align: center; padding: 0.7rem 0.5rem; font-size: 0.9rem; line-height: 1.25; }
-.listen-on .platform:hover { transform: translateY(-2px); }
-.listen-on .arrow { display: none; }
+.listen-on .platforms { display: flex; justify-content: center; gap: 1rem; }
+.platform-icon {
+  display: flex; align-items: center; justify-content: center; width: 54px; height: 54px; border-radius: 50%;
+  background: var(--cream); border: 2px solid var(--pink); transition: background .2s, transform .2s, box-shadow .2s;
+}
+.platform-icon:hover { background: #fff; transform: translateY(-3px); box-shadow: 0 0 20px rgba(255, 45, 138, 0.5); }
+.platform-icon:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
+.platform-icon img { width: 28px; height: 28px; }
 
 /* GET INVOLVED: the two Affair covers (be a guest) and the Submit Your Book image, big and in one row on a laptop */
 .gi-grid { --g: min(calc((100vw - 2.4rem - 1rem) / 2), 300px); display: grid; gap: 1.6rem; justify-content: center; }
