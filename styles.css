@@ -536,14 +536,15 @@ button.btn-ghost { color: var(--cream); }
 .guest-more .cta-row { margin-top: 0.8rem; }
 .inline-link { color: var(--pink-soft); text-decoration: underline; text-underline-offset: 3px; }
 
-/* Be a Guest fits one desktop screen: the cover size follows the screen height */
+/* Be a Guest fits one desktop screen: big covers, no card panel, size follows the screen height */
 @media (min-width: 901px) {
-  .cards-section .guest-card { padding: 1.3rem 1.5rem 1.4rem; }
-  .guest-card .card-art { width: clamp(100px, calc(100vh - 590px), 300px) !important; max-width: none; margin: 0 auto 0.9rem; }
-  .guest-card .card-title { font-size: 1.55rem; }
-  .guest-card .card-sub { margin: 0.2rem 0 0.5rem; }
-  .guest-card > p:not(.card-sub) { margin-bottom: 0.7rem; font-size: 0.95rem; }
-  .guest-more { margin-top: 1rem; }
+  .cards-section .guest-cards { gap: 2.5rem; }
+  .cards-section .guest-card { padding: 0; background: none; border: 0; }
+  .guest-card .card-art { width: clamp(150px, calc(100vh - 515px), 420px) !important; max-width: none; margin: 0 auto 0.8rem; }
+  .guest-card .card-sub { display: none; }
+  .guest-card .card-title { font-size: 1.6rem; margin-bottom: 0.2rem; }
+  .guest-card > p:not(.card-sub) { margin-bottom: 0; font-size: 0.98rem; max-width: 26rem; }
+  .guest-more { margin-top: 0.9rem; }
 }
 .guest-link { display: block; border-radius: 12px; transition: transform .2s, box-shadow .2s; }
 .guest-link:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(255, 45, 138, 0.25); }
