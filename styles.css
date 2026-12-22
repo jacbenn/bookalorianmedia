@@ -68,7 +68,7 @@ em { font-style: normal; color: var(--pink); }
 }
 .nav nav a:hover { color: var(--pink); }
 .nav nav a[aria-current="page"] { color: var(--pink); border-bottom: 1px solid var(--pink); padding-bottom: 2px; }
-/* Seven menu links: tighten them on tablets and small laptops so they stay on one line */
+/* Six menu links: tighten them on tablets and small laptops so they stay on one line */
 @media (min-width: 801px) and (max-width: 1180px) {
   .nav nav { gap: 0.9rem; }
   .nav nav a { font-size: 0.7rem; letter-spacing: 0.1em; }
