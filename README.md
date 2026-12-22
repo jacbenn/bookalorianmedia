@@ -14,6 +14,7 @@ Website for Bookalorian Media: books, comedy and bookish merch.
 | `/` | `index.html` | Short intro, picture tiles for each area, links to Podcasting Production and Submit Your Book, socials |
 | `/get-involved` | `get-involved.html` | Get Involved: the two Affair covers (the Author Affair and Bookish Affair covers each link to their own guest sign-up Google Form) and the Submit Your Book image (opens the book submission Google Form), plus the "Am I the Litdulterous?" form. `/podcast` and `/submit-your-book` redirect here (`vercel.json`) |
 | `/episodes` | `episodes.html` + `episodes.js` | Every Litdulterous episode with a player, loaded from the RSS feed |
+| `/blog` | `blog.html` + `blog.js` | Every post from the Blogspot blog, readable in full on the page, loaded from its RSS feed |
 | `/shop` | `shop.html` | Bookalorian Designs and the Etsy link |
 | `/podcast-services` | `podcast-services.html` + `services.js` | Podcast coaching & production: Riverside recording, packages, coaching, FAQ and the booking form ("Production" in the menu) |
 | `/slay-and-spill` | `slay-and-spill.html` | Book Slayers and Spill the Book, their Patreon and Substack (After the Slay, After the Book Spill), and Slay & Spill Media |
@@ -34,7 +35,7 @@ The home page has the intro and four square picture tiles in a row (two by two o
 
 The tiles are sized from the screen height (`--s` in `styles.css`) so the whole page, footer included, fits on a laptop screen without scrolling. Tile images are 800px square; keep any new ones the same. `assets/be-a-guest.jpg` and `assets/podcast-production.jpg` were made to match the show covers and can be swapped for designed images. The Get Involved page uses the same idea: the image size follows the screen height so it also fits without scrolling. The Spotify, Apple Podcasts and Amazon Music links live on the Listen page (`/episodes`), with the Litdulterous structured data.
 
-The menu has six links (Home, Listen, Get Involved, Shop, Production, Slay & Spill). Below about 1180px wide it uses smaller text so it stays on one line, and on phones it wraps onto two lines.
+The menu has seven links (Home, Listen, Blog, Get Involved, Shop, Production, Slay & Spill). Below about 1180px wide it uses smaller text so it stays on one line, and on phones it wraps onto two lines.
 
 ## Structure
 
@@ -43,6 +44,8 @@ The menu has six links (Home, Listen, Get Involved, Shop, Production, Slay & Spi
 styles.css            styling shared by every page
 episodes.js           loads and shows episodes on /episodes
 api/episodes.js       reads the RSS feed (Vercel function at /api/episodes)
+blog.js               loads and shows posts on /blog
+api/blog.js           reads the Blogspot RSS feed (Vercel function at /api/blog)
 server.js             local server for npm start, including /api/episodes
 tests/                tests for the feed reader (npm test)
 assets/               podcast artwork, favicon and social icons
@@ -64,6 +67,15 @@ The Episodes page reads the feed set in `api/episodes.js` (`DEFAULT_FEED_URL`). 
 
 The feed is cached for 15 minutes, so new episodes show up on their own without redeploying.
 
+
+## Blog
+
+Write and publish posts on Blogspot as normal. The Blog page reads them from the blog's RSS feed (`DEFAULT_FEED_URL` in `api/blog.js`, or set `BLOG_FEED_URL` in Vercel). It shows the newest 100 posts.
+
+- The feed is cached for about 15 minutes, so new posts, edits and deletions show up on their own without redeploying.
+- Posts take on the site's own fonts and colours. Text, links, lists, pictures and YouTube videos are kept; Blogger styling, scripts and other embeds are removed.
+- To link to one post, use `/blog#post-name`, where the name is the last part of its Blogspot address without `.html`.
+- In Blogger, keep **Settings → Site feed → Allow blog feed** on **Full**, or only previews will come through.
 
 ## Running locally
 
