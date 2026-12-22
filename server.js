@@ -37,6 +37,7 @@ try {
 } catch {}
 
 const episodes = require('./api/episodes.js');
+const blog = require('./api/blog.js');
 const booking = require('./api/booking.js');
 
 function send(res, status, file) {
@@ -77,6 +78,12 @@ const server = http.createServer(async (req, res) => {
 
   if (urlPath === '/api/episodes') {
     const out = await episodes.handle();
+    res.writeHead(out.status, { 'Content-Type': 'application/json; charset=utf-8' });
+    return res.end(JSON.stringify(out.json));
+  }
+
+  if (urlPath === '/api/blog') {
+    const out = await blog.handle();
     res.writeHead(out.status, { 'Content-Type': 'application/json; charset=utf-8' });
     return res.end(JSON.stringify(out.json));
   }

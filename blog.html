@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog — Bookalorian Media</title>
+  <meta name="description" content="The Bookalorian Media blog: book chat, merch making, podcasting tips and life as a bookish mom.">
+  <meta property="og:title" content="Blog — Bookalorian Media">
+  <meta property="og:description" content="The Bookalorian Media blog: book chat, merch making, podcasting tips and life as a bookish mom.">
+  <meta property="og:image" content="https://www.bookalorianmedia.com/assets/litdulterous-hot-seat.jpg">
+  <meta property="og:image:width" content="800">
+  <meta property="og:image:height" content="800">
+  <meta property="og:image:alt" content="Litdulterous After Dark Hot Seat podcast artwork">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bookalorian Media">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary">
+  <meta property="og:url" content="https://www.bookalorianmedia.com/blog">
+  <link rel="canonical" href="https://www.bookalorianmedia.com/blog">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&amp;family=Cinzel:wght@500;700&amp;family=Inter:wght@400;500;600&amp;family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/analytics.js"></script>
+</head>
+<body>
+  <div class="smoke" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="brand" href="/">Bookalorian <span>Media</span></a>
+    <nav aria-label="Main">
+        <a href="/episodes">Listen</a>
+        <a href="/blog" aria-current="page">Blog</a>
+        <a href="/get-involved">Get Involved</a>
+        <a href="/shop">Shop</a>
+        <a href="/podcast-services">Production</a>
+        <a href="/slay-and-spill">Slay &amp; Spill</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <p class="eyebrow">Bookalorian Media</p>
+      <h1>The <em>Blog</em></h1>
+      <p class="tagline">Book chat, merch making, podcasting tips and everything in between.</p>
+    </section>
+
+    <section class="section episodes-section">
+      <p id="blog-status" class="episode-status" role="status">Loading posts…</p>
+      <div id="blog-fallback" class="cta-row" hidden>
+        <a class="btn btn-ghost" href="https://bookalorianmedia.blogspot.com/" target="_blank" rel="noopener">Read it on Blogspot</a>
+      </div>
+      <div id="blog-list" class="episode-list"></div>
+      <div class="cta-row">
+        <button id="blog-more" class="btn btn-ghost" type="button" hidden>Load more posts</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Books. Comedy. Merch. Mild indecency.</p>
+    <div class="footer-socials">
+      <a class="footer-social" href="https://www.tiktok.com/@bookalorianmedia" target="_blank" rel="noopener" aria-label="TikTok"><img class="social-icon" src="/assets/tiktok.svg" alt="" width="20" height="20"></a>
+      <a class="footer-social" href="https://www.instagram.com/bookalorianmedia/" target="_blank" rel="noopener" aria-label="Instagram"><img class="social-icon" src="/assets/instagram.svg" alt="" width="20" height="20"></a>
+      <a class="footer-social" href="https://www.facebook.com/BookalorianMedia" target="_blank" rel="noopener" aria-label="Facebook"><img class="social-icon" src="/assets/facebook.svg" alt="" width="20" height="20"></a>
+      <a class="footer-social" href="https://www.patreon.com/cw/litdulterousafterdark" target="_blank" rel="noopener" aria-label="Litdulterous After Dark on Patreon" title="Litdulterous After Dark on Patreon"><img class="social-icon" src="/assets/patreon.svg" alt="" width="20" height="20"></a>
+      <a class="footer-social" href="https://substack.com/@litdulterousafterdark" target="_blank" rel="noopener" aria-label="Litdulterous After Dark on Substack" title="Litdulterous After Dark on Substack"><img class="social-icon" src="/assets/substack.svg" alt="" width="20" height="20"></a>
+    </div>
+    <p class="small">&copy; <span id="year">2026</span> Bookalorian Media. All rights reserved.</p>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script src="/blog.js"></script>
+</body>
+</html>
